@@ -95,23 +95,41 @@ Group ID’s are unique to groups across all workshops.
 Output an array of the files (1,000 per request) in the workshop with information.
 File ID’s are unique to files across all workshops.
 
+`content_owner` and `uploaded_by` are email addresses. `content_owner_user_id` and `uploaded_by_user_id` match the `id` field in `/api/v1/bi/users`.
+These four fields are `null` when no owner or uploader is recorded.
+`expiry_date` is a date only, in `YYYY-MM-DD` format, or `null` when the file has no expiry date.
+
 ```
 {
  "status": "ok",
  "files":[{
   "id": 1,
   "name": "Lorem.mp4",
+  "file_uid": "0b9f3c1e7a52",
   "type": "movie",
   "bytesize": 2000,
   "inserted_at": "2016-10-05T16:10:44.000000Z",
-  "deleted_at": null
+  "updated_at": "2016-10-06T09:30:00.000000Z",
+  "deleted_at": null,
+  "content_owner": "frankzappa@example.com",
+  "content_owner_user_id": 62141,
+  "uploaded_by": "frankzappa@example.com",
+  "uploaded_by_user_id": 62141,
+  "expiry_date": "2027-03-31"
  },{
   "id": 2,
   "name":"Ipsum.xls",
+  "file_uid": "5d2e8a4f1c90",
   "type":"document",
   "bytesize": 1234,
   "inserted_at":"2016-10-05T16:10:44.000000Z",
-  "deleted_at":null
+  "updated_at":"2016-10-05T16:10:44.000000Z",
+  "deleted_at":null,
+  "content_owner": null,
+  "content_owner_user_id": null,
+  "uploaded_by": null,
+  "uploaded_by_user_id": null,
+  "expiry_date": null
  }]
 }
 ```
